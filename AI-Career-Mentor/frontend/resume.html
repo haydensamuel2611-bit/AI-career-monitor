@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analyzer - AI Career Mentor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="logo-text">AI Career Mentor</span>
+      </div>
+
+      <ul class="nav-links">
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="9" rx="1"/>
+              <rect x="14" y="3" width="7" height="5" rx="1"/>
+              <rect x="14" y="12" width="7" height="9" rx="1"/>
+              <rect x="3" y="16" width="7" height="5" rx="1"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="resume.html" class="nav-link active">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <span>Resume Analyzer</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="interview.html" class="nav-link">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>Mock Interview</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="report.html" class="nav-link">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/>
+            </svg>
+            <span>Final Report</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="user-profile-small">
+          <div class="avatar" id="avatar-icon">S</div>
+          <div class="user-info-small">
+            <span class="user-name-small" id="student-name">Student</span>
+            <span class="user-role-small">Candidate</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN RESUME ANALYZER CONTENT -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="welcome-section">
+          <h1>Resume ATS Analyzer</h1>
+          <p>Scan your resume with AI to verify placement readiness and close skill gaps.</p>
+        </div>
+      </header>
+
+      <!-- UPLOAD PANEL -->
+      <section class="card-glass" id="upload-panel">
+        <div class="upload-container" id="drop-zone" onclick="triggerFileInput()">
+          <div class="upload-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+          </div>
+          <span class="upload-headline" id="upload-text">Select or Drag & Drop PDF Resume</span>
+          <span class="upload-subtext">Supports PDF, DOCX (Max 5MB)</span>
+          <input type="file" id="file-input" class="file-input" accept=".pdf,.docx" onchange="handleFileSelect(event)">
+        </div>
+
+        <!-- Simulated parsing progress -->
+        <div class="progress-container" id="parsing-progress-box">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem;">
+            <span style="color: var(--text-muted);" id="progress-status">Uploading PDF Resume...</span>
+            <span style="font-weight: 700; color: var(--accent-secondary);" id="progress-percent">0%</span>
+          </div>
+          <div style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+            <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS PANEL (initially hidden) -->
+      <section class="dashboard-grid" id="results-panel" style="display: none;">
+        
+        <!-- LEFT COLUMN: ATS Breakdown & Extraction -->
+        <div class="sub-grid-vertical">
+          
+          <!-- Extracted Info Summary -->
+          <div class="card-glass">
+            <h3 class="card-title" style="margin-bottom: 1.25rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4M12 8h.01"/>
+              </svg>
+              Extracted Profile Information
+            </h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div style="display: flex; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+                <span style="width: 140px; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Name:</span>
+                <span style="font-weight: 500;" id="extracted-name">Student</span>
+              </div>
+              <div style="display: flex; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+                <span style="width: 140px; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Education:</span>
+                <span style="font-weight: 500;">B.Tech in Computer Science and Engineering</span>
+              </div>
+              <div style="display: flex; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+                <span style="width: 140px; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Projects:</span>
+                <span style="font-weight: 500;">E-Commerce Web App, IoT Weather Station</span>
+              </div>
+              <div style="display: flex;">
+                <span style="width: 140px; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Experience:</span>
+                <span style="font-weight: 500;">Web Development Intern (3 Months)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills Extracted -->
+          <div class="card-glass">
+            <h3 class="card-title" style="margin-bottom: 1.25rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <line x1="9" y1="9" x2="15" y2="9"/>
+                <line x1="9" y1="13" x2="15" y2="13"/>
+                <line x1="9" y1="17" x2="13" y2="17"/>
+              </svg>
+              Skill Analysis
+            </h3>
+            
+            <div class="skills-box">
+              <div class="skill-list-container">
+                <span class="skill-list-label">✔ Extracted Skills</span>
+                <div class="tags-wrap">
+                  <span class="tag success">HTML</span>
+                  <span class="tag success">CSS</span>
+                  <span class="tag success">Java</span>
+                  <span class="tag success">Python</span>
+                </div>
+              </div>
+
+              <div class="skill-list-container">
+                <span class="skill-list-label">❌ Missing Target Skills</span>
+                <div class="tags-wrap">
+                  <span class="tag danger">React</span>
+                  <span class="tag danger">SQL</span>
+                  <span class="tag danger">Node.js</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Score Ring & Recommendations -->
+        <div class="sub-grid-vertical">
+          
+          <!-- Score Gauge Card -->
+          <div class="card-glass text-center" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;">
+            <h3 class="card-title">Calculated ATS Score</h3>
+            
+            <div class="circle-gauge" style="width: 120px; height: 120px;">
+              <svg viewBox="0 0 100 100" style="transform: rotate(-90deg); width: 100%; height: 100%;">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8"/>
+                <circle id="ats-gauge-animated" cx="50" cy="50" r="42" fill="none" stroke="url(#cyanPurpleGrad2)" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" style="transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);"/>
+                <defs>
+                  <linearGradient id="cyanPurpleGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--accent-primary)"/>
+                    <stop offset="100%" stop-color="var(--accent-secondary)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="circle-text" style="font-size: 1.5rem;" id="ats-score-text">0%</div>
+            </div>
+            
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">Good match. Needs optimization.</span>
+          </div>
+
+          <!-- Suggestions list -->
+          <div class="card-glass">
+            <h3 class="card-title" style="margin-bottom: 1.25rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2zm1 10h-2v4h2v-4zm0-4h-2v2h2V8z"/>
+              </svg>
+              ATS Improvement Suggestions
+            </h3>
+
+            <ul class="suggestions-list" style="margin-top: 0;">
+              <li class="suggestion-item check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-success);">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span style="font-size: 0.85rem;">Include quantitative impact in project bullet points (e.g. "reduced latency by 15%").</span>
+              </li>
+              <li class="suggestion-item check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-success);">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span style="font-size: 0.85rem;">Add database metrics and SQL experience tags to match employer keywords.</span>
+              </li>
+              <li class="suggestion-item check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-success);">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span style="font-size: 0.85rem;">Ensure contact details section is formatted clearly in single column header.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.onload = function() {
+      // Dynamic profile loading
+      const savedUser = localStorage.getItem('careerMentorUser');
+      const userName = savedUser ? savedUser : "Student";
+      document.getElementById('student-name').textContent = userName;
+      document.getElementById('extracted-name').textContent = userName;
+      document.getElementById('avatar-icon').textContent = userName.charAt(0).toUpperCase();
+
+      // Hook drag over effects
+      const dropZone = document.getElementById('drop-zone');
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length > 0) {
+          simulateParsing(e.dataTransfer.files[0].name);
+        }
+      });
+    };
+
+    function triggerFileInput() {
+      document.getElementById('file-input').click();
+    }
+
+    function handleFileSelect(event) {
+      if (event.target.files.length > 0) {
+        simulateParsing(event.target.files[0].name);
+      }
+    }
+
+    function simulateParsing(fileName) {
+      const uploadText = document.getElementById('upload-text');
+      const progressBox = document.getElementById('parsing-progress-box');
+      const progressBar = document.getElementById('progress-bar-fill');
+      const statusText = document.getElementById('progress-status');
+      const percentText = document.getElementById('progress-percent');
+      
+      uploadText.textContent = `File: ${fileName}`;
+      progressBox.style.display = 'block';
+      progressBar.style.width = '0%';
+      percentText.textContent = '0%';
+      
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 10;
+        progressBar.style.width = `${progress}%`;
+        percentText.textContent = `${progress}%`;
+        
+        if (progress === 30) {
+          statusText.textContent = 'Extracting text and profile details...';
+        } else if (progress === 70) {
+          statusText.textContent = 'Checking keyword match & calculating ATS Score...';
+        } else if (progress >= 100) {
+          clearInterval(interval);
+          statusText.textContent = 'Analysis Complete!';
+          
+          setTimeout(() => {
+            // Hide upload, reveal results
+            document.getElementById('upload-panel').style.display = 'none';
+            document.getElementById('results-panel').style.display = 'grid';
+            
+            // Animate SVG Gauge inside results
+            setTimeout(() => {
+              // 264 is the length of circle (2 * PI * r = 2 * 3.14 * 42)
+              // 82% score -> dashoffset = 264 * (1 - 0.82) = 47.5
+              const gauge = document.getElementById('ats-gauge-animated');
+              gauge.style.strokeDashoffset = '47.5';
+              document.getElementById('ats-score-text').textContent = '82%';
+            }, 200);
+          }, 600);
+        }
+      }, 200);
+    }
+  </script>
+</body>
+</html>

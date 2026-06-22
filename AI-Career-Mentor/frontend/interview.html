@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Interview - AI Career Mentor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="logo-text">AI Career Mentor</span>
+      </div>
+
+      <ul class="nav-links">
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="9" rx="1"/>
+              <rect x="14" y="3" width="7" height="5" rx="1"/>
+              <rect x="14" y="12" width="7" height="9" rx="1"/>
+              <rect x="3" y="16" width="7" height="5" rx="1"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="resume.html" class="nav-link">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <span>Resume Analyzer</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="interview.html" class="nav-link active">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>Mock Interview</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="report.html" class="nav-link">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/>
+            </svg>
+            <span>Final Report</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="user-profile-small">
+          <div class="avatar" id="avatar-icon">S</div>
+          <div class="user-info-small">
+            <span class="user-name-small" id="student-name">Student</span>
+            <span class="user-role-small">Candidate</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN INTERVIEW CONTENT -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="welcome-section">
+          <h1>AI Mock Interview Coach</h1>
+          <p>Practice live interviews with real-time feedback and structured AI scoring.</p>
+        </div>
+      </header>
+
+      <!-- SETUP INTERVIEW SELECTOR (Initially Visible if no type query) -->
+      <section class="card-glass" id="setup-view" style="display: block;">
+        <h3 class="card-title" style="margin-bottom: 1.5rem;">Select Your Placement Interview Round</h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+          <div class="card-glass" style="background: rgba(255,255,255,0.01);">
+            <h4>Technical Round</h4>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.5rem 0 1.5rem 0;">Focuses on core engineering principles, structures, JS/Java concepts, and systems design.</p>
+            <button class="btn-premium full-width" onclick="startInterviewSession('technical')">Start Technical Round</button>
+          </div>
+
+          <div class="card-glass" style="background: rgba(255,255,255,0.01);">
+            <h4>HR & Behavioral Round</h4>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.5rem 0 1.5rem 0;">Focuses on situational conflicts, values, team collaboration, and personal backgrounds.</p>
+            <button class="btn-premium full-width" style="background: linear-gradient(135deg, var(--accent-secondary), #d946ef);" onclick="startInterviewSession('hr')">Start HR Round</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVE INTERVIEW GRID (Initially Hidden) -->
+      <section class="interview-grid" id="active-interview-view" style="display: none;">
+        
+        <!-- LEFT: Coach panel -->
+        <div class="sub-grid-vertical">
+          <div class="card-glass interviewer-card">
+            <div class="interviewer-avatar">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: white; margin-top: 8px;">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            
+            <div>
+              <h3 style="font-size: 1.15rem;">Coach Sophia</h3>
+              <p style="color: var(--text-muted); font-size: 0.8rem;" id="coach-label">AI Engineering Lead</p>
+            </div>
+
+            <div class="status-indicator">
+              <div class="pulse-dot"></div>
+              <span id="interview-status">Connecting AI...</span>
+            </div>
+
+            <div style="width: 100%; border-top: 1px solid var(--border-color); padding-top: 1.25rem; text-align: left;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                <span style="color: var(--text-muted);">Session Timer:</span>
+                <span style="font-weight: 700; color: var(--text-bright);" id="timer-box">00:00</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                <span style="color: var(--text-muted);">Question Stepper:</span>
+                <span style="font-weight: 700; color: var(--accent-primary);" id="stepper-box">1 of 3</span>
+              </div>
+            </div>
+
+            <button class="btn-secondary full-width" style="color: var(--color-danger); border-color: rgba(244, 63, 94, 0.2);" onclick="terminateInterview()">Terminate Session</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: Interactive Chat Area -->
+        <div class="card-glass chat-container">
+          <div class="chat-messages" id="chat-messages-box">
+            <!-- Simulated chat messages pop here -->
+          </div>
+
+          <form class="chat-input-area" onsubmit="sendAnswer(event)">
+            <input type="text" class="chat-input" id="student-response" placeholder="Type your answer here..." required autocomplete="off">
+            <button type="submit" class="btn-send">
+              <svg viewBox="0 0 24 24">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const questionDatabase = {
+      technical: [
+        "Hi! Welcome to the Technical Interview. Let's start with Javascript. Can you explain the difference between 'let', 'const', and 'var'?",
+        "Good. Next, let's talk about frontend performance. What is React's Virtual DOM, and how does it optimize page updates?",
+        "Perfect. Lastly, in database management, what is an Index and how does it speed up queries? Are there any disadvantages?"
+      ],
+      hr: [
+        "Welcome! I am Sophia from Human Resources. To start, can you please tell me about yourself and your career goals?",
+        "Interesting. Describe a challenging project conflict you faced with a peer and how you managed to resolve it.",
+        "Excellent. Why do you want to join our organization, and what makes you the right candidate for this role?"
+      ]
+    };
+
+    let selectedType = 'technical';
+    let currentQuestionIndex = 0;
+    let questionsList = [];
+    let chatTimer = null;
+    let secondsElapsed = 0;
+
+    window.onload = function() {
+      const savedUser = localStorage.getItem('careerMentorUser');
+      const userName = savedUser ? savedUser : "Student";
+      document.getElementById('student-name').textContent = userName;
+      document.getElementById('avatar-icon').textContent = userName.charAt(0).toUpperCase();
+
+      // Check URL query params for direct redirect from dashboard
+      const urlParams = new URLSearchParams(window.location.search);
+      const typeParam = urlParams.get('type');
+      if (typeParam === 'technical' || typeParam === 'hr') {
+        startInterviewSession(typeParam);
+      }
+    };
+
+    function startInterviewSession(type) {
+      selectedType = type;
+      questionsList = questionDatabase[type];
+      currentQuestionIndex = 0;
+      secondsElapsed = 0;
+
+      // Swap views
+      document.getElementById('setup-view').style.display = 'none';
+      document.getElementById('active-interview-view').style.display = 'grid';
+
+      // Set titles
+      const coachLabel = document.getElementById('coach-label');
+      if(type === 'technical') {
+        coachLabel.textContent = 'AI Engineering Lead';
+      } else {
+        coachLabel.textContent = 'AI HR Manager';
+      }
+
+      // Set status connection simulation
+      const statusSpan = document.getElementById('interview-status');
+      statusSpan.textContent = 'Connecting...';
+      
+      setTimeout(() => {
+        statusSpan.textContent = 'Live Session';
+        document.getElementById('stepper-box').textContent = `1 of ${questionsList.length}`;
+        
+        // Push first question
+        pushMessage('ai', questionsList[0]);
+        
+        // Start timer
+        clearInterval(chatTimer);
+        chatTimer = setInterval(() => {
+          secondsElapsed++;
+          const mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
+          const secs = (secondsElapsed % 60).toString().padStart(2, '0');
+          document.getElementById('timer-box').textContent = `${mins}:${secs}`;
+        }, 1000);
+      }, 1000);
+    }
+
+    function pushMessage(sender, text) {
+      const box = document.getElementById('chat-messages-box');
+      const msgDiv = document.createElement('div');
+      msgDiv.classList.add('message', sender);
+      msgDiv.innerHTML = `<p>${text}</p>`;
+      box.appendChild(msgDiv);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendAnswer(event) {
+      event.preventDefault();
+      const input = document.getElementById('student-response');
+      const studentAnswer = input.value.trim();
+      if (!studentAnswer) return;
+
+      // Push student answer
+      pushMessage('student', studentAnswer);
+      input.value = '';
+
+      // Set state typing logic
+      const statusSpan = document.getElementById('interview-status');
+      statusSpan.textContent = 'Sophia is typing...';
+
+      setTimeout(() => {
+        statusSpan.textContent = 'Live Session';
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questionsList.length) {
+          document.getElementById('stepper-box').textContent = `${currentQuestionIndex + 1} of ${questionsList.length}`;
+          pushMessage('ai', questionsList[currentQuestionIndex]);
+        } else {
+          // Finished interview
+          clearInterval(chatTimer);
+          document.getElementById('stepper-box').textContent = 'Completed';
+          pushMessage('ai', `Fabulous job! You have successfully completed the mock interview session. Your assessment metrics have been compiled. Please proceed to the final dashboard evaluation page.`);
+          
+          // Disable inputs, add navigate button
+          input.disabled = true;
+          document.querySelector('.chat-input-area button').disabled = true;
+
+          const box = document.getElementById('chat-messages-box');
+          const reportLinkDiv = document.createElement('div');
+          reportLinkDiv.style.textAlign = 'center';
+          reportLinkDiv.style.marginTop = '1rem';
+          reportLinkDiv.innerHTML = `<a href="report.html" class="btn-premium" style="display: inline-flex;">View Placement Readiness Report Card</a>`;
+          box.appendChild(reportLinkDiv);
+          box.scrollTop = box.scrollHeight;
+        }
+      }, 1500);
+    }
+
+    function terminateInterview() {
+      clearInterval(chatTimer);
+      document.getElementById('active-interview-view').style.display = 'none';
+      document.getElementById('setup-view').style.display = 'block';
+      document.getElementById('chat-messages-box').innerHTML = '';
+      document.getElementById('student-response').disabled = false;
+      document.querySelector('.chat-input-area button').disabled = false;
+    }
+  </script>
+</body>
+</html>

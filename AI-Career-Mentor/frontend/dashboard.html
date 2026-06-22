@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - AI Career Mentor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="logo-text">AI Career Mentor</span>
+      </div>
+
+      <ul class="nav-links">
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link active">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="9" rx="1"/>
+              <rect x="14" y="3" width="7" height="5" rx="1"/>
+              <rect x="14" y="12" width="7" height="9" rx="1"/>
+              <rect x="3" y="16" width="7" height="5" rx="1"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="resume.html" class="nav-link">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <span>Resume Analyzer</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="interview.html" class="nav-link">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>Mock Interview</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="report.html" class="nav-link">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/>
+            </svg>
+            <span>Final Report</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="user-profile-small">
+          <div class="avatar" id="avatar-icon">S</div>
+          <div class="user-info-small">
+            <span class="user-name-small" id="student-name">Student</span>
+            <span class="user-role-small">Candidate</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="welcome-section">
+          <h1>Welcome back, <span id="welcome-username" style="color: var(--accent-secondary);">Student</span></h1>
+          <p>Here is your placement readiness report for today.</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="notification-bell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notification-dot"></span>
+          </div>
+          <a href="interview.html" class="btn-premium">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            Practice Mock
+          </a>
+        </div>
+      </header>
+
+      <!-- METRICS GRID -->
+      <section class="scores-grid">
+        <!-- ATS CARD -->
+        <div class="card-glass">
+          <div class="score-widget-content">
+            <div class="score-text-wrapper">
+              <span class="score-value">82%</span>
+              <span class="score-label">Resume ATS Score</span>
+            </div>
+            <div class="circle-gauge">
+              <svg>
+                <defs>
+                  <linearGradient id="cyanPurpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--accent-primary)"/>
+                    <stop offset="100%" stop-color="var(--accent-secondary)"/>
+                  </linearGradient>
+                </defs>
+                <circle class="circle-bg" cx="40" cy="40" r="35"/>
+                <circle class="circle-progress" id="ats-progress" cx="40" cy="40" r="35"/>
+              </svg>
+              <div class="circle-text">82%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- READINESS CARD -->
+        <div class="card-glass">
+          <div class="score-widget-content">
+            <div class="score-text-wrapper">
+              <span class="score-value">75%</span>
+              <span class="score-label">Placement Readiness</span>
+            </div>
+            <div class="circle-gauge">
+              <svg>
+                <circle class="circle-bg" cx="40" cy="40" r="35"/>
+                <circle class="circle-progress-green" id="readiness-progress" cx="40" cy="40" r="35"/>
+              </svg>
+              <div class="circle-text">75%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOUBLE GRID SECTION -->
+      <div class="dashboard-grid">
+        
+        <!-- LEFT MAIN COLUMN -->
+        <div class="sub-grid-vertical">
+          <!-- RESUME ANALYSIS -->
+          <div class="card-glass">
+            <div class="card-header-flex">
+              <h3 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                Resume Analysis Overview
+              </h3>
+              <a href="resume.html" class="btn-secondary">Analyze New</a>
+            </div>
+
+            <div class="skills-box">
+              <div class="skill-list-container">
+                <span class="skill-list-label">✓ Skills Found on Resume</span>
+                <div class="tags-wrap">
+                  <span class="tag success">HTML</span>
+                  <span class="tag success">CSS</span>
+                  <span class="tag success">Java</span>
+                  <span class="tag success">Python</span>
+                </div>
+              </div>
+
+              <div class="skill-list-container">
+                <span class="skill-list-label">✗ Target Missing Skills</span>
+                <div class="tags-wrap">
+                  <span class="tag danger">React</span>
+                  <span class="tag danger">SQL</span>
+                  <span class="tag danger">Node.js</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEARNING ROADMAP -->
+          <div class="card-glass">
+            <div class="card-header-flex">
+              <h3 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                Personalized Learning Roadmap
+              </h3>
+              <span class="timeline-badge" style="background: rgba(168, 85, 247, 0.1); color: var(--accent-secondary); border-color: rgba(168, 85, 247, 0.2);">4 Weeks Left</span>
+            </div>
+
+            <div class="roadmap-timeline">
+              <div class="timeline-step completed">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <div>
+                    <span class="timeline-title">Week 1: JavaScript Fundamentals</span>
+                    <p class="timeline-desc">Modern JS concepts, ES6+, Promises, and Async programming.</p>
+                  </div>
+                  <span class="timeline-badge">Completed</span>
+                </div>
+              </div>
+
+              <div class="timeline-step">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <div>
+                    <span class="timeline-title">Week 2: React Framework</span>
+                    <p class="timeline-desc">State management, component lifecycles, and Hooks.</p>
+                  </div>
+                  <span class="timeline-badge">In Progress</span>
+                </div>
+              </div>
+
+              <div class="timeline-step">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <div>
+                    <span class="timeline-title">Week 3: Database & SQL</span>
+                    <p class="timeline-desc">Relational databases, basic schema designs, and complex joins.</p>
+                  </div>
+                  <span class="timeline-badge" style="background: rgba(255,255,255,0.05); color: var(--text-muted); border-color: transparent;">Locked</span>
+                </div>
+              </div>
+
+              <div class="timeline-step">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <div>
+                    <span class="timeline-title">Week 4: Portfolio Capstone Project</span>
+                    <p class="timeline-desc">Consolidating knowledge into a production-ready application.</p>
+                  </div>
+                  <span class="timeline-badge" style="background: rgba(255,255,255,0.05); color: var(--text-muted); border-color: transparent;">Locked</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR COLUMN -->
+        <div class="sub-grid-vertical">
+          <!-- JOB RECOMMENDATIONS -->
+          <div class="card-glass">
+            <h3 class="card-title" style="margin-bottom: 1.25rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              Recommended Jobs
+            </h3>
+            
+            <div class="jobs-list">
+              <div class="job-card">
+                <div>
+                  <div class="job-details-title">Frontend Developer</div>
+                  <div class="job-details-meta">
+                    <span>Fintech Corp</span>
+                    <span>•</span>
+                    <span class="match-percentage">92% Match</span>
+                  </div>
+                </div>
+                <button class="btn-secondary" onclick="applyJob('Frontend Developer')">Apply</button>
+              </div>
+
+              <div class="job-card">
+                <div>
+                  <div class="job-details-title">Java Developer</div>
+                  <div class="job-details-meta">
+                    <span>Apex Systems</span>
+                    <span>•</span>
+                    <span class="match-percentage" style="color: var(--color-warning); background: rgba(245, 158, 11, 0.08);">84% Match</span>
+                  </div>
+                </div>
+                <button class="btn-secondary" onclick="applyJob('Java Developer')">Apply</button>
+              </div>
+
+              <div class="job-card">
+                <div>
+                  <div class="job-details-title">Full Stack Intern</div>
+                  <div class="job-details-meta">
+                    <span>SaaS Labs</span>
+                    <span>•</span>
+                    <span class="match-percentage" style="color: var(--color-warning); background: rgba(245, 158, 11, 0.08);">78% Match</span>
+                  </div>
+                </div>
+                <button class="btn-secondary" onclick="applyJob('Full Stack Intern')">Apply</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MOCK INTERVIEW LAUNCHER -->
+          <div class="card-glass">
+            <h3 class="card-title" style="margin-bottom: 1.25rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+              </svg>
+              Practice Rounds
+            </h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <a href="interview.html?type=technical" class="btn-premium" style="justify-content: center;">
+                Start Technical Interview
+              </a>
+              <a href="interview.html?type=hr" class="btn-secondary text-center" style="display: block;">
+                Start HR Interview
+              </a>
+            </div>
+          </div>
+
+          <!-- PREVIOUS SCORES -->
+          <div class="card-glass">
+            <h3 class="card-title" style="margin-bottom: 1rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+              Evaluation Scores
+            </h3>
+
+            <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem;">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
+                  <span style="color: var(--text-muted);">Technical round</span>
+                  <span style="font-weight: 700; color: var(--text-bright);">78/100</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+                  <div style="width: 78%; height: 100%; background: var(--accent-primary); border-radius: 3px;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
+                  <span style="color: var(--text-muted);">HR round</span>
+                  <span style="font-weight: 700; color: var(--text-bright);">85/100</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+                  <div style="width: 85%; height: 100%; background: var(--accent-secondary); border-radius: 3px;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
+                  <span style="color: var(--text-muted);">Communication</span>
+                  <span style="font-weight: 700; color: var(--text-bright);">80/100</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+                  <div style="width: 80%; height: 100%; background: var(--color-success); border-radius: 3px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- FOOTER ACTION -->
+      <footer style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem; text-align: center;">
+        <a href="report.html" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          Generate & Download Placement Readiness Report
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    window.onload = function() {
+      // Dynamic username display
+      const savedUser = localStorage.getItem('careerMentorUser');
+      const userName = savedUser ? savedUser : "Student";
+      document.getElementById('welcome-username').textContent = userName;
+      document.getElementById('student-name').textContent = userName;
+      document.getElementById('avatar-icon').textContent = userName.charAt(0).toUpperCase();
+
+      // Animate Gauges
+      setTimeout(() => {
+        // Dashoffset for ATS Score (82%): 220 - (220 * 0.82) = 39.6
+        const atsCircle = document.getElementById('ats-progress');
+        if(atsCircle) atsCircle.style.strokeDashoffset = '39.6';
+        
+        // Dashoffset for Readiness (75%): 220 - (220 * 0.75) = 55
+        const readinessCircle = document.getElementById('readiness-progress');
+        if(readinessCircle) readinessCircle.style.strokeDashoffset = '55';
+      }, 300);
+    };
+
+    function applyJob(jobTitle) {
+      alert(`Application for "${jobTitle}" submitted successfully! Recruiter will contact you shortly.`);
+    }
+  </script>
+</body>
+</html>
